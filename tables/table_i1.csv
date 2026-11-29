@@ -1,0 +1,5 @@
+Inputs,D,Behind loss_949
+All,"2,261","3,249"
+Family 942 (SQL injection),124 (5.5%),731 (22.5%)
+Family 941 (cross-site scripting),80 (3.5%),154 (4.7%)
+Families 942 and 941,204 (9.0%),885 (27.2%)

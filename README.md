@@ -2,7 +2,7 @@
 
 Author: Nobuo Otoi (ba-cybersecurity.com, Tokyo, Japan)
 
-This repository (https://github.com/otoinobuo/waf-exclusion-loss) holds the technical report (version 1, November 2026), the data tables behind it, the analysis plan that was fixed before the measurements, and the scripts that produced the numbers.
+This repository (https://github.com/otoinobuo/waf-exclusion-loss) holds the technical report (version 1.1, November 2026), the data tables behind it, the analysis plan that was fixed before the measurements, and the scripts that produced the numbers.
 
 ## What the report says
 
@@ -14,9 +14,9 @@ The relation is an association, not an effect of the writing shape (report, Sect
 
 | Path | What it is |
 |---|---|
-| `report/report_en.md`, `report/report_en.pdf` | The report (English; 15 pages as PDF). |
+| `report/report_en.md`, `report/report_en.pdf` | The report (English; 16 pages as PDF). |
 | `report/summary_ja.md` | Short summary in Japanese (Markdown only). |
-| `tables/*.csv` | Every table and figure data table of the report, one CSV each, named by the number in the report (`table_1.csv`, `figure_2.csv`, `table_g1.csv`, ...). Built from the Markdown tables; no number is added. `figure_4.csv` and `table_a1.csv` are reshaped to long form; in `table_f1.csv` the empty first-column cells of the report are filled down. |
+| `tables/*.csv` | Every table and figure data table of the report, one CSV each, named by the number in the report (`table_1.csv`, `figure_2.csv`, `table_i1.csv`, ...). Built from the Markdown tables; no number is added. `table_j1.csv` and `table_a1.csv` are reshaped to long form; in `table_f1.csv` the empty first-column cells of the report are filled down. |
 | `plan/analysis_plan.md` | The analysis plan fixed before the measurements (stages R1 to R3), copied unchanged except for the replacements listed in `plan/REDACTIONS.md`. |
 | `plan/commit_times.md` | When each section of the plan was first committed, how that compares with the first output of each stage, and which mark of the report (Section 5) belongs to which part of the plan. |
 | `plan/REDACTIONS.md` | The places redacted in the plan: line, kind, reason (the redacted words are not repeated). |
@@ -101,9 +101,15 @@ A repeat will not give the same files: the search index changes from day to day 
 
 Only comments and strings were edited, to remove machine names, absolute paths, names of related work, internal identifiers and review labels; four shell scripts use paths relative to themselves; `r2_tests.py` defines the data directory itself instead of importing it from a helper of the related work; a few slice expressions were written in an equivalent form. In `r5_rerun.py` the option that enabled a diagnostic driver and in `r5_summary.py` the parts that read the minimal reproductions were removed, and in `r3_report.py` a hand-written history note and a failure-by-loss tabulation were removed. The number of changed lines per file is in `MANIFEST.md`.
 
+## Version 1.1
+
+Version 1.1 adds the contrast of the claim on the anomaly-rule loss (Appendix I, with Tables I1 and I2) and a clearer account of the two blocking quantities in Section 6.1. The table of relocation loss by the number of rules named moved to Appendix J (Table J1), and one sentence each was added to Section 10, Section 11 and the Japanese summary.
+
 ## Citation
 
-Otoi, N. (2026). Which WAF Exclusions Lose Detection? Measuring Public ModSecurity and CRS Exclusion Files Against the CRS Regression Suite. Technical report, version 1. Zenodo. https://doi.org/10.5281/zenodo.24654476
+Otoi, N. (2026). Which WAF Exclusions Lose Detection? Measuring Public ModSecurity and CRS Exclusion Files Against the CRS Regression Suite. Technical report, version 1.1. Zenodo. https://doi.org/10.5281/zenodo.24659279
+
+This is version 1.1. The DOI of all versions is https://doi.org/10.5281/zenodo.24654475 ; version 1 has the DOI https://doi.org/10.5281/zenodo.24654476 .
 
 ## Licence
 

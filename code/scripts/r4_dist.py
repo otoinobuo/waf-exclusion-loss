@@ -434,6 +434,78 @@ L += ['### 8.2 loss(w) > loss(t) のファイルが持つ、ctl 以外の動作'
       ] + table(['P', 'w > t のファイル数（loss）', 'runtime の SecRule の unit を持つ', '持たない', 'chain（複数行）の unit を持つ', 'ctl 以外の既知の動作を持つ', '動作なし（条件だけで落ちる）'], rows8b) + ['']
 L += ['### 8.3 動作名ごとのファイル数（loss(w) > loss(t) のファイル。1 ファイルが複数に数えられる）', ''] + table(['P', '動作名: ファイル数'], rows8c) + ['']
 
+
+# ---------------- 9. 遮断の量での主張の比較（v1.1） ----------------
+from r2_common import boot_stat
+POST2 = '事後（2026-11-30）'
+def parse_out(path):
+    out = []
+    for l in open(path, 'rb').read().decode().split('\n'):
+        if not l: continue
+        a, _, b = l.partition('\t'); out.append({int(x) for x in b.split(',') if x})
+    return out
+BASE2 = parse_out(D + '/r2/base_pl4.tsv')
+PP = [m['idx'] for m in meta if m['expect']]
+D2 = [i for i in PP if set(meta[i]['expect']) <= BASE2[i]]
+DB2 = [i for i in PP if 949110 in BASE2[i]]
+bo3 = load_base(D + '/r3/base.modsec.tsv')
+DB3 = [i for i in D2 if bo3[i]['int']]
+def fam(i): return meta[i]['rule'] // 1000
+fP = collections.Counter(fam(i) for i in PP); fD = collections.Counter(fam(i) for i in D2); fB = collections.Counter(fam(i) for i in DB2); fB3 = collections.Counter(fam(i) for i in DB3)
+rows9 = []
+for f in sorted(fP):
+    rows9.append([f, fP[f], fD[f], pct(fD[f] / fP[f]), pct(fD[f] / len(D2)), fB[f], pct(fB[f] / len(DB2)), f'{fB[f] / fD[f]:.2f}' if fD[f] else '-', fB3[f], pct(fB3[f] / len(DB3))])
+rows9.append(['計', len(PP), len(D2), pct(len(D2) / len(PP)), '100.0%', len(DB2), '100.0%', f'{len(DB2) / len(D2):.2f}', len(DB3), '100.0%'])
+L += ['## 9. 主張の比較を遮断の量で（v1.1）', '',
+      f'{POST2}。既存の出力の集計だけ（新しい測定なし）。試験の系統は、試験が属する CRS 回帰テストの規則 ID の上 3 桁（meta の rule の 9xx）。使うのは件数だけ。',
+      '遮断の量の名前を分ける。loss_949 = results/r2_loss.md の loss_block（as-is の測定。基準 PL4 で 949110 が発火する正例のうち、除外の構成で 949110 が発火しなくなる割合。分母 DB は期待規則を持つ全正例の中で 949110 が発火したもの）。loss_int = results/r3_loss.md の全文構成の測定の loss_block（介入で測った量。分母は D のうち基準で介入（interruption）が起きたもの）。', '',
+      '### 9.1 基準 D・DB の系統別の内訳', '',
+      f'列: 正例 = 期待規則を持つ試験（{len(PP)}）。D = 基準で期待規則が全部発火する正例（{len(D2)}）。DB（949）= 基準で 949110 が発火する正例（{len(DB2)}、loss_949 の分母）。DB（介入）= D のうち基準で介入が起きたもの（{len(DB3)}、loss_int の分母。ModSecurity の全文構成の測定）。「D の割合（系統内）」= その系統の正例のうち D に入るもの。「DB/D」= DB の件数 ÷ D の件数（1 を超えれば、DB は D より外れた試験を多く含む）。', '',
+      ] + table(['系統', '正例', 'D', 'D の割合（系統内）', 'D の中の割合', 'DB（949）', 'DB の中の割合', 'DB/D', 'DB（介入）', 'DB（介入）の中の割合'], rows9) + ['']
+L += [f'- 942（SQLi）: D {fD[942]} 件（{pct(fD[942]/len(D2))}）、DB（949）{fB[942]} 件（{pct(fB[942]/len(DB2))}）、DB（介入）{fB3[942]} 件。941（XSS）: D {fD[941]} 件（{pct(fD[941]/len(D2))}）、DB（949）{fB[941]} 件（{pct(fB[941]/len(DB2))}）、DB（介入）{fB3[941]} 件。942 と 941 の合計: D {fD[942]+fD[941]}（{pct((fD[942]+fD[941])/len(D2))}）、DB（949）{fB[942]+fB[941]}（{pct((fB[942]+fB[941])/len(DB2))}）。', '']
+HEF = lambda r: bool(r['labels'] & WIDE) or bool(r['labels'] & SWITCH)
+BOTH = lambda r: bool(r['labels'] & WIDE) and bool(r['labels'] & SWITCH)
+BE = lambda r: 'R_BLOCKEVAL' in r['labels']
+def row9(nm, rows, allrows):
+    if not rows: return [nm, '0', '-', '-', '-', '-', '-']
+    v = [r['lb'] for r in rows]; m_, lo, hi = boot_stat([r['repo'] for r in rows], v, np.median)
+    g = [r for r in rows if r['lb'] >= .05]
+    both = cell(rows, lambda r: r['lb'] >= .05 and BOTH(r))
+    bn, brep, bp, blo, bhi = (0, 0, float('nan'), float('nan'), float('nan'))
+    if g and nm.startswith('広い削除かエンジンの切替を持つ'):
+        pn, pr, pp_, plo, phi = share([r for r in rows], lambda r: BOTH(r))  # 参照用ではなく下で ≥5% の中の割合を求める
+        both = c2(rows, BOTH, lambda r: r['lb'] >= .05)
+    else: both = '-'
+    cov = c2(allrows, HEF, lambda r: r['lb'] >= .05) if nm.startswith('広い削除かエンジンの切替を持つ') else '-'
+    return [nm, f'{len(rows)} ({len({r["repo"] for r in rows})})', f'{pct(m_)} [{pct(lo)}–{pct(hi)}]', cell(rows, lambda r: r['lb'] >= .05), cell(rows, lambda r: r['lb'] >= .5), both, cov]
+H9 = ['群', 'n（リポジトリ）', 'loss の中央値 [区間]', '≥5%（ファイル数（リポジトリ数）割合 [区間]）', '≥50%（同）', '≥5% のうち広い削除とエンジンの切替の両方を持つ割合', '≥5% の全ファイルのうち、この群が占める割合']
+def tables9(dskey, label, qty, idx0):
+    out = []
+    for i, P in enumerate(('P0', 'P1')):
+        rows = sub(dskey, P); nb = [r for r in rows if not BE(r)]
+        t = []
+        for sc, base in (('全体', rows), ('R_BLOCKEVAL を持つファイルを除く', nb)):
+            t.append(row9(f'広い削除かエンジンの切替を持つ（{sc}）'.replace('（全体）', '（全体）'), [r for r in base if HEF(r)], base))
+            t.append(row9(f'それ以外（{sc}）', [r for r in base if not HEF(r)], base))
+        t.append(row9('参考: R_BLOCKEVAL を持つファイルだけ', [r for r in rows if BE(r)], rows))
+        out += [f'### 9.{idx0 + i} {label}、{P}（{POST2}）', '', f'集合: {label}。分母: n={len(rows)} ファイル / {len({r["repo"] for r in rows})} リポジトリ、うち R_BLOCKEVAL を持つ {len(rows) - len(nb)}。量: {qty}。区間はリポジトリ単位のクラスタ bootstrap（中央値は percentile bootstrap で、点質量があるため区間が潰れうる）。', ''] + table(H9, t) + ['']
+    return out
+L += ['### 9.2〜9.7 主張の比較（遮断の量）', '',
+      '群は results/r4_dist.md §3.1 と同じ定義: 広い削除 = R_WIDE・R_TAG_WIDE・R_TAG_HUGE のどれか、エンジンの切替 = ENGINE:off か ENGINE:bodyoff。「2 つの型」は、この広い削除とエンジンの切替の両方を持つこと（群「広い削除かエンジンの切替を持つ」の中の割合）。R_BLOCKEVAL は 3 つ目の型として扱い、遮断の量では 949110 を消す書き方が定義から大きく出るので、それを持つファイルを除いた版を並べる。', '']
+L += tables9('817t', '計画どおりの集合・変種 t', 'loss_949（R2 の loss_block）', 2)
+L += tables9('817w', '計画どおりの集合・変種 w', 'loss_949（R2 の loss_block）', 4)
+nD = collections.Counter((x['t'].get('n_D'), x['t'].get('n_DB')) for x in AL if x['status'] in OK and x.get('t'))
+L += [f'### 9.8 全文構成の集合・変種 t、loss_int（{POST2}）', '', f'分母の違い: loss_949 の分母は DB（949）= {len(DB2)}（外れた試験を含む）、loss_int の分母は DB（介入）= {len(DB3)}（D の中だけ）。all.modsec.jsonl の t の n_D・n_DB の値（ファイル数）: ' + '、'.join(f'n_D={a}, n_DB={b}: {c} ファイル' for (a, b), c in nD.most_common()) + '。', '']
+_DO = lambda r: 'ENGINE:detectiononly' in r['labels']
+_nt = []
+for P in ('P0', 'P1'):
+    f_ = [r for r in sub('960t', P) if not BE(r) and not HEF(r) and r['lb'] >= .05]
+    _nt.append(f'{P}: {len(f_)} ファイルのうち ENGINE:detectiononly を持つ {sum(1 for r in f_ if _DO(r))}、ENGINE 型を持つ {sum(1 for r in f_ if r["engine"])}')
+L += ['loss_int（介入で測る量）では、DetectionOnly は検知を残したまま介入（遮断）だけを失うので、loss_949（949110 の発火で測る量）と違って 100% に近い値になる。群の定義（エンジンの切替 = Off・bodyoff）には DetectionOnly を含めないため、9.9・9.10 の「それ以外（R_BLOCKEVAL を持つファイルを除く）」の ≥5% の大半は DetectionOnly のファイルである（loss_949 の表 9.2〜9.5 では同じファイルの値は 0 に近い）。内訳: ' + '；'.join(_nt) + '。', '']
+_t = tables9('960t', '全文構成の集合・変種 t', 'loss_int（all.modsec.jsonl の t.loss_block）', 9)
+# 見出し番号は 9.9 以降（9.8 は分母の説明）
+L += [x.replace('### 9.9 ', '### 9.9 ').replace('### 9.10 ', '### 9.10 ') for x in _t]
+
 head = ['# R4 追加の集計: 分布と型（自動生成: scripts/r4_dist.py）', '',
         f'{POST}。既存の測定の出力（ModSecurity v3 3.0.17 + CRS 4.18.0、検出 PL4）を集計し直しただけで、新しい測定はしていない。ModSecurity も Coraza も動かしていない。ファイル単位の記録（data/*.jsonl）は件数・数値・型の名前・CRS の規則 ID・状態の区分だけを使い、設定の原文・対象の鍵・リポジトリ名・パス・URL は読み出しても表示していない。', '',
         '- 使ったデータ: data/loss.jsonl（R2 の as-is 測定。変種 t・w）、data/r3/all.modsec.jsonl（R3 の全文構成の測定。変種 t）、data/ir.jsonl（型・規則 ID・scope・レコード種別）、data/r2/tests_meta.jsonl の idx と expect と data/r3/base_det.modsec.tsv の ids（項目 4 の D の試験件数だけ）。',

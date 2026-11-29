@@ -3,8 +3,8 @@
 Nobuo Otoi
 ba-cybersecurity.com, Tokyo, Japan
 
-Technical report, version 1, November 2026
-DOI: 10.5281/zenodo.24654476
+Technical report, version 1.1, November 2026
+DOI: 10.5281/zenodo.24659279
 
 ## Abstract
 
@@ -131,6 +131,8 @@ Of the 126 files in the top interval, 113 have an engine record (Section 6.4); w
 
 *Caption.* A family is the first three digits of a test's rule id. With all 14 families each weighs 7.1%, so in the four families of 2 to 6 tests a single removed rule can lose 7.1%; the text therefore uses the seven families. The contrast remains under every weighting, but its lower side depends on the weighting.
 
+**Anomaly-rule loss (post hoc).** The 3,249 inputs behind loss_949 keep most of the SQL-injection and cross-site-scripting tests that D drops (27.2% of them, against 9.0% of D). On this quantity, 86.3% [79.5–92.2] of the 190 files with a wide removal or a switch lose 5% or more under the upper bound, against 10.4% of the other 627, or 0.5% without the files that remove the anomaly-scoring rules (Appendix I).
+
 ### 6.2 Loss by writing shape
 
 **Table 1.** Executed loss by shape, P0. n is files (repositories in brackets); "all" is files with the shape, "only" files with that main shape alone (Section 4); below ten files the share at 5% or more is a count. Median and "≥ 5%" are for the upper bound on the as-is set and, in the "all" rows, follow the analysis plan fixed before the measurements; the "only" rows rest on the post hoc list of main shapes, and the other columns are post hoc. Appendix G has P1.
@@ -189,22 +191,11 @@ Under ModSecurity v3.0.17, files whose engine records are only request-body-insp
 
 ### 6.5 Target exclusions after relocation (post hoc stratification)
 
-The relocation measurement (in the plan for the second measurement; Section 5) asks what a key-scoped or collection-wide exclusion removes once the suite's values sit in the excluded location. Of the 347 P0 files with target exclusions, 336 load and 283 can be evaluated (the other 53 exclude only regular-expression keys or other collections). Over the 283, the relocation loss (maximum over locations) has a median of 0.6% and a 75th and 90th percentile of 99.5%, and reaches 1%, 5% and 20% in 48.1%, 41.0% and 37.1% of files; the mean over locations has a median of 0.2%, a 75th percentile of 41.5% and reaches 5% in 38.9%. Files with only literal-key exclusions (n = 152) have a median of 0.0% and reach 5% in 27.0%; only collection-wide (n = 27), 0.0% and 11.1% (difference in medians 0.0, interval −0.4 to 0.0); both (n = 104), 99.5% and 69.2%. In P1, 33.7% of 282 files reach 5% and files with both kinds have a median of 28.3%; the strata of Figure 4 barely change.
+The relocation measurement (in the plan for the second measurement; Section 5) asks what a key-scoped or collection-wide exclusion removes once the suite's values sit in the excluded location. Of the 347 P0 files with target exclusions, 336 load and 283 can be evaluated (the other 53 exclude only regular-expression keys or other collections). Over the 283, the relocation loss (maximum over locations) has a median of 0.6% and a 75th and 90th percentile of 99.5%, and reaches 1%, 5% and 20% in 48.1%, 41.0% and 37.1% of files; the mean over locations has a median of 0.2%, a 75th percentile of 41.5% and reaches 5% in 38.9%. Files with only literal-key exclusions (n = 152) have a median of 0.0% and reach 5% in 27.0%; only collection-wide (n = 27), 0.0% and 11.1% (difference in medians 0.0, interval −0.4 to 0.0); both (n = 104), 99.5% and 69.2%. In P1, 33.7% of 282 files reach 5% and files with both kinds have a median of 28.3%.
 
-The contrast in that plan, collection-wide against key-scoped, ties at the median, but the shares at 5% differ and the two kinds differ in how many rules they name; post hoc, we split the files by that number at 1, 9 and 99 after looking at the quantiles.
+The contrast in that plan, collection-wide against key-scoped, ties at the median, but the shares at 5% differ and the two kinds differ in how many rules they name. Post hoc, splitting the files by that number (Appendix J), the loss is zero at the median below ten rules and near total at one hundred or more; with few files per stratum (16, 3, 4 and 4 collection-wide) and key scope confounded with the number of rules, we draw no conclusion about whether naming a key bounds loss.
 
-**Figure 4 (data table; post hoc).** Relocation loss by the number of rules named, files with literal-key-only or collection-only target exclusions, P0 (n; median; share reaching 5%).
-
-| Rules named | Collection-wide only | Literal key only |
-|---|---|---|
-| 0-1 | 16; 0.0%; 0.0% | 74; 0.0%; 0.0% |
-| 2-9 | 3; 0.0%; 0.0% | 31; 0.0%; 0.0% |
-| 10-99 | 4; 0.0%; 0.0% | 12; 5.3%; 58.3% |
-| 100 or more | 4; 89.2%; 75.0% | 35; 99.5%; 97.1% |
-
-*Caption.* The strata were chosen after inspecting the data, and several have few files (16, 3, 4 and 4 collection-wide). Below ten rules the loss is zero at the median and at 5%; at one hundred or more the medians are 89.2% and 99.5%. Key scope and the number of rules are confounded here, so we draw no conclusion about whether naming a key bounds loss.
-
-Relocation raises the apparent cost: of the 56 files whose records are all target exclusions, 45 lose nothing as-is and 13 of these lose something after relocation; relocation loss is larger for 20, equal for 32 and smaller for 4. Post hoc, the recurring 99.5% (and 84.2% for interruption at GET, 46.8% at POST) are ceilings: an exclusion that removes every rule at a location loses its fixed baseline inputs.
+Relocation raises the apparent cost: of the 56 files whose records are all target exclusions, 45 lose nothing as-is and 13 of these lose something after relocation; relocation loss is larger for 20, equal for 32 and smaller for 4.
 
 ## 7. A static checker as an application
 
@@ -251,7 +242,7 @@ Table H1 (Appendix H) splits the 246 files with both measures by whether the key
 This section is limited to ModSecurity v3.0.17, CRS 4.18.0, paranoia level 4, the 2,261 regression tests of D (two thirds of them Java and remote-command-execution tests) and files from public repositories; shapes are defined per record, and a file may carry many records of a shape.
 
 - A removal by id that expands to fewer than ten rules, with no other main shape, cost little: median 0.3%, 3 of 163 files at 5% or more (2 as written). It is not a safe zone: one such file loses 26.0%, and the same shape in the 422 files that may carry others reaches 5% in 24.9%.
-- Of the files that remove ten or more rules at once, by ID list or range, tag or message, or switch the rule engine or request-body inspection off (23.3% of files), 91.6% lose 5% or more under the upper bound (32.6% as written), against 4.5% of the other files (0.6% as written; post hoc), or 11% with the seven largest families weighted equally. This is an association.
+- Of the files that remove ten or more rules at once, by ID list or range, tag or message, or switch the rule engine or request-body inspection off (23.3% of files), 91.6% lose 5% or more under the upper bound (32.6% as written), against 4.5% of the other files (0.6% as written; post hoc), or 11% with the seven largest families weighted equally. On the anomaly-rule loss the rates are 86.3% and 10.4% (post hoc; Section 6.1). This is an association.
 - A static `SecRuleEngine Off` loses everything, and a static detection-only mode loses interruption but not detection, as the definitions imply (Section 6.4). With request-body inspection off, ModSecurity v3.0.17 loses a median 88.3%, which agrees with its documented skipping of phase-2 rules; Coraza v3.0.4, a 2023 release, loses a median 56.9% with runtime switches.
 - For a conditional exclusion, loss depends on where the condition holds and on the departures of Appendix C: the median file loses 0.2% under the upper bound and 0% as written, and 24.7% and 8.1% of files reach 5%.
 - For target exclusions with a key, relocation loss rose with the number of rules named (post hoc): zero at the median below ten rules, near total at one hundred or more, with 16, 3, 4 and 4 collection-wide files in the strata.
@@ -271,7 +262,7 @@ None of these is a list of rules or tags that may be excluded safely.
 
 **Limits that the existing values show.**
 - *Construct.* The measure is detection lost on the regression suite, not exploitability of a live site. Anomaly-rule and interruption loss differ (Section 5); anomaly-rule loss is lower than detection loss at the median but higher in the tail (at least 50% in 25.6% of files, against 16.5% for detection loss; post hoc).
-- *The set D.* 1,008 of the 3,269 positive inputs (30.8%) fall outside D, among them 83% of the SQL-injection and 48% of the cross-site-scripting inputs, and two thirds of D are Java and remote-command-execution tests, so every loss is a loss on this mix (Sections 5 and 6.1). Candidate causes for the drop lie in the conversion of the tests (character conversion, the split of raw requests into headers and body, ignored fields, stages sent as independent requests; Appendix A), in the engine and in the baseline settings; the stored output does not separate them, nor does it keep per-request firings, so rule-level and input-level losses cannot be computed.
+- *The set D.* 1,008 of the 3,269 positive inputs (30.8%) fall outside D, among them 83% of the SQL-injection and 48% of the cross-site-scripting inputs, and two thirds of D are Java and remote-command-execution tests, so every loss is a loss on this mix (Sections 5 and 6.1). The inputs behind loss_949 keep most of these tests, and the claim's contrast points the same way on that quantity (Section 6.1); this is not a result about any attack family. Candidate causes for the drop lie in the conversion of the tests (character conversion, the split of raw requests into headers and body, ignored fields, stages sent as independent requests; Appendix A), in the engine and in the baseline settings; the stored output does not separate them, nor does it keep per-request firings, so rule-level and input-level losses cannot be computed.
 - *Harness conditions.* Requests come from 127.0.0.1 and go to 127.0.0.1 or localhost, so exclusions conditioned on address or host are evaluated at those values (32 of the 263 files with nonzero as-written loss have a condition other than the URI); enclosures such as `<Location>` are dropped (Appendix C); the as-is stage allowed 60 load attempts instead of the planned 30 (Section 5).
 - *Population.* The path rule may have removed genuine operator files (365 of 632), the hash rule may have left copies of other releases, and 28% of files have no exclusion record. In P0 the as-is set leaves out high-loss files, most of them among the candidate copies that P1 drops (Section 6.1).
 - *Statistics.* Shapes overlap, the "only" sets for wide shapes have 5 or 6 files, rankings by shape rest on the upper bound, and relocation covers at most 100 locations per file (36 files were cut).
@@ -285,7 +276,7 @@ We publish aggregate values only. Repository names, organisation names and URLs 
 
 ## Data and code availability
 
-The release contains the analysis plan, with a table of the commit times of its sections and a list of the passages withheld from it (Section 5); the measurement and analysis scripts, including the script that converts the regression tests into requests (Appendix A) and the scripts of the post hoc Coraza rerun with the source of its current-release driver (Section 8); the aggregate tables selected for publication; and the static checker. It contains no file-level table. The first relocation runs used scripts committed later. The later changes record a failing file and continue (after which the 21 ModSecurity target-exclusion files then missing were measured again) or concern Coraza (the case of `ctl` names, per-request failures); the release maps each output to its commit, with the grounds on which our records treat the earlier ModSecurity outputs as unchanged. Section 9 depends on the model and data of separate unpublished work and cannot be reproduced from the release alone. DOI: https://doi.org/10.5281/zenodo.24654476. Code, tables and plan: https://github.com/otoinobuo/waf-exclusion-loss.
+The release contains the analysis plan, with a table of the commit times of its sections and a list of the passages withheld from it (Section 5); the measurement and analysis scripts, including the script that converts the regression tests into requests (Appendix A) and the scripts of the post hoc Coraza rerun with the source of its current-release driver (Section 8); the aggregate tables selected for publication; and the static checker. It contains no file-level table. The first relocation runs used scripts committed later. The later changes record a failing file and continue (after which the 21 ModSecurity target-exclusion files then missing were measured again) or concern Coraza (the case of `ctl` names, per-request failures); the release maps each output to its commit, with the grounds on which our records treat the earlier ModSecurity outputs as unchanged. Section 9 depends on the model and data of separate unpublished work and cannot be reproduced from the release alone. DOI: https://doi.org/10.5281/zenodo.24659279 (previous version 1: https://doi.org/10.5281/zenodo.24654476; all versions: https://doi.org/10.5281/zenodo.24654475). Code, tables and plan: https://github.com/otoinobuo/waf-exclusion-loss.
 
 ## Appendix A. Collection details
 
@@ -438,6 +429,43 @@ In P1 the claim's rates are 91.4% and 4.6% under the upper bound (30.2% and 0.8%
 | Key occurs in the pool | 196 | 97 | 62 | 0 |
 | Key not in the pool | 37 | 10 | 6 | 0 |
 | No key (collection-wide) | 13 | 6 | 0 | 2 |
+
+## Appendix I. The claim's contrast on the anomaly-rule loss (post hoc)
+
+The anomaly-rule loss, loss_949, is measured on the 3,249 inputs on which rule 949110 fires at baseline (Section 5). Unlike D, these keep most of the positive inputs whose expected rule does not fire at baseline (Table I1). Table I2 repeats the claim's split on this quantity, and on the interruption loss of the full configurations. It reinforces the claim; it is not a result about any attack family.
+
+**Table I1.** Composition of D and of the inputs behind loss_949 (the same for P0 and P1).
+
+| Inputs | D | Behind loss_949 |
+|---|---|---|
+| All | 2,261 | 3,249 |
+| Family 942 (SQL injection) | 124 (5.5%) | 731 (22.5%) |
+| Family 941 (cross-site scripting) | 80 (3.5%) | 154 (4.7%) |
+| Families 942 and 941 | 204 (9.0%) | 885 (27.2%) |
+
+**Table I2.** Files that lose 5% or more, by group. "Wide or switch" is the files with a removal expanding to ten or more rules or an engine or body-inspection switch; "without R_BLOCKEVAL" leaves out the files that remove the anomaly-scoring rules, which stop rule 949110 by definition.
+
+| Quantity, variant, set | Wide or switch | Same, without R_BLOCKEVAL | Other | Other, without R_BLOCKEVAL |
+|---|---|---|---|---|
+| loss_949, upper bound, as-is set, P0 | 164 of 190 (86.3% [79.5–92.2]) | 121 of 145 (83.4%) | 65 of 627 (10.4% [7.7–13.4]) | 3 of 560 (0.5%) |
+| loss_949, as written, as-is set, P0 | 55 of 190 (28.9%) | 42 of 145 (29.0%) | 39 of 627 (6.2%) | 2 of 560 (0.4%) |
+| loss_949, upper bound, as-is set, P1 | 191 of 222 (86.0%) | 136 of 165 (82.4%) | 74 of 650 (11.4%) | 5 of 576 (0.9%) |
+| loss_int, upper bound, full configurations, P0 | 242 of 264 (91.7%) | 130 of 151 (86.1%) | 116 of 696 (16.7%) | 54 of 629 (8.6%) |
+
+*Caption.* In the last row, 53 of the 54 "other" files without R_BLOCKEVAL have a detection-only switch, which keeps detection and loses interruption by definition; on loss_949 these files lose almost nothing.
+
+## Appendix J. Relocation loss by the number of rules named (post hoc)
+
+**Table J1.** Relocation loss by the number of rules named, files with literal-key-only or collection-only target exclusions, P0 (n; median; share reaching 5%). The strata were cut at 1, 9 and 99 after inspecting the quantiles.
+
+| Rules named | Collection-wide only | Literal key only |
+|---|---|---|
+| 0-1 | 16; 0.0%; 0.0% | 74; 0.0%; 0.0% |
+| 2-9 | 3; 0.0%; 0.0% | 31; 0.0%; 0.0% |
+| 10-99 | 4; 0.0%; 0.0% | 12; 5.3%; 58.3% |
+| 100 or more | 4; 89.2%; 75.0% | 35; 99.5%; 97.1% |
+
+*Caption.* Below ten rules the loss is zero at the median and at 5%; at one hundred or more the medians are 89.2% and 99.5%. In P1 the strata barely change. The recurring 99.5% (and 84.2% for interruption at GET locations, 46.8% for detection at POST locations) are ceilings: an exclusion that removes every rule at a location loses its fixed baseline inputs (549 of 552 at a GET argument).
 
 ## References
 

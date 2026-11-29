@@ -1,0 +1,5 @@
+"Quantity, variant, set",Wide or switch,"Same, without R_BLOCKEVAL",Other,"Other, without R_BLOCKEVAL"
+"loss_949, upper bound, as-is set, P0",164 of 190 (86.3% [79.5–92.2]),121 of 145 (83.4%),65 of 627 (10.4% [7.7–13.4]),3 of 560 (0.5%)
+"loss_949, as written, as-is set, P0",55 of 190 (28.9%),42 of 145 (29.0%),39 of 627 (6.2%),2 of 560 (0.4%)
+"loss_949, upper bound, as-is set, P1",191 of 222 (86.0%),136 of 165 (82.4%),74 of 650 (11.4%),5 of 576 (0.9%)
+"loss_int, upper bound, full configurations, P0",242 of 264 (91.7%),130 of 151 (86.1%),116 of 696 (16.7%),54 of 629 (8.6%)
