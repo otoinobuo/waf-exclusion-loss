@@ -14,13 +14,13 @@ The relation is an association, not an effect of the writing shape (report, Sect
 
 | Path | What it is |
 |---|---|
-| `report/report_en.md`, `report/report_en.pdf` | The report (English; 16 pages as PDF). |
+| `report/report_en.md`, `report/report_en.pdf` | The report (English; 18 pages as PDF). |
 | `report/summary_ja.md` | Short summary in Japanese (Markdown only). |
-| `tables/*.csv` | Every table and figure data table of the report, one CSV each, named by the number in the report (`table_1.csv`, `figure_2.csv`, `table_i1.csv`, ...). Built from the Markdown tables; no number is added. `table_j1.csv` and `table_a1.csv` are reshaped to long form; in `table_f1.csv` the empty first-column cells of the report are filled down. |
-| `plan/analysis_plan.md` | The analysis plan fixed before the measurements (stages R1 to R3), copied unchanged except for the replacements listed in `plan/REDACTIONS.md`. |
-| `plan/commit_times.md` | When each section of the plan was first committed, how that compares with the first output of each stage, and which mark of the report (Section 5) belongs to which part of the plan. |
+| `tables/*.csv` | Every table and figure data table of the report, one CSV each, named by the number in the report (`table_1.csv`, `figure_2.csv`, `table_4.csv`, `table_k1.csv`, ...). Built from the Markdown tables; no number is added. `table_j1.csv` and `table_a1.csv` are reshaped to long form; in `table_f1.csv` the empty first-column cells of the report are filled down. |
+| `plan/analysis_plan.md` | The analysis plan fixed before the measurements (stages R1 to R3 and R6), copied unchanged except for the replacements listed in `plan/REDACTIONS.md`. |
+| `plan/commit_times.md` | When each section of the plan was first committed (taken from the working repository's history, which the public repository does not carry), how that compares with the first output of each stage, and which mark of the report (Section 5) belongs to which part of the plan. |
 | `plan/REDACTIONS.md` | The places redacted in the plan: line, kind, reason (the redacted words are not repeated). |
-| `code/scripts/` | Collection, population, parsing, measurement, static checkers, summaries and the Coraza rerun (see the table below). |
+| `code/scripts/` | Collection, population, parsing, measurement, static checkers, summaries, the Coraza rerun and the paranoia-level re-measurement (see the table below). |
 | `code/drivers/` | Sources of the small programs that feed requests to an engine: `modsecr` (as-is measurement), `modsecr_i` and `corazar_i` (relocation and full-configuration measurements, with the interruption flag; Coraza v3.0.4) and `corazar_i_latest` (the same driver built against Coraza v3.8.1, used for the rerun). No binaries. |
 | `code/config/base_pl4.conf` | The baseline configuration template (CRS 4.18.0, paranoia level 4, DetectionOnly). |
 | `MANIFEST.md` | For each file: origin, source commit, number of lines changed for release, sha256. |
@@ -54,6 +54,7 @@ The scripts keep the names of the stages in which the work was done.
 | R3 | Second measurement: relocation of values for target exclusions, full configurations, checker L3, second engine, false-positive comparison (Sections 5 to 9). |
 | R4 | Additional summaries computed from the stored outputs, no new measurement (`r4_*.py`). |
 | R5 | Post hoc rerun of the files that failed on Coraza v3.0.4, with the current release (Section 8). |
+| R6 | Re-measurement at paranoia levels 1 and 2, with a repeat at level 4, ModSecurity only (Section 6.6, Appendix K). |
 | P0 | Primary population: 1,393 files in 775 repositories (Section 3). |
 | P1 | Sensitivity population (Section 3, Appendix G). |
 | t, w | Upper-bound variant and as-written variant (Section 5). |
@@ -72,6 +73,7 @@ The scripts keep the names of the stages in which the work was done.
 | Agreement of the two engines (Table 3) | `r3_coraza_recheck.py` |
 | Summaries | `r3_report.py`, `r4_dist.py`, `r4_engine.py`, `r4_measure.py`, `r4_measure2.py` |
 | Coraza rerun | `r5_build_drivers.sh`, `r5_rerun.py`, `r5_summary.py` |
+| Paranoia levels 1 and 2 | `r6_build_drivers.sh`, `r6_lists.py`, `r6_stage01.sh`, `r6_main.sh`, `r6_run.py`, `r6_calcheck.py`, `r6_report.py` |
 
 The scripts expect the layout `scripts/`, `data/`, `results/` and `drivers/` next to each other (as in `code/`, with `data/` and `results/` created by the steps below). The comments and report strings in the scripts are partly in Japanese.
 
@@ -86,6 +88,7 @@ A repeat will not give the same files: the search index changes from day to day 
 5. Second measurement. `scripts/r3_base.sh`, `scripts/r3_pool.py`, `scripts/r3_all.sh`, then `cd scripts && python3 r3_report.py && python3 r3_linter_l3.py`; `python3 r3_coraza_recheck.py` tabulates the agreement of the two engines on the configurations that Coraza ran to the end (Table 3).
 6. Additional summaries. `python3 scripts/r4_dist.py`, `r4_engine.py`, `r4_measure.py`, `r4_measure2.py` (see the limits below).
 7. Coraza rerun. `scripts/r5_build_drivers.sh latest` builds the v3.8.1 driver (Docker needed); `python3 scripts/r5_rerun.py tgt|all --bin <driver> --label <name>` reruns the files whose v3.0.4 run failed (the list of keys is described in the script header) and `python3 scripts/r5_summary.py` tabulates the result.
+8. Paranoia levels (stage R6; ModSecurity only). `scripts/r6_build_drivers.sh` builds the two ModSecurity drivers on a Linux x86_64 host (libmodsecurity 3.0.17 under the directory given by `TOOLS`); `scripts/r6_lists.py` writes the lists of files to measure from the outputs of the first measurement (keys only, no names); `scripts/r6_stage01.sh` runs the baselines of the levels and the calibration at level 4; `scripts/r6_calcheck.py` compares the calibration with the first measurement; `scripts/r6_main.sh` runs levels 1, 2 and 4 (as-is, then full configurations); `scripts/r6_report.py` tabulates the analyses of the plan (Section 6.6 and Appendix K of the report). The execution times of the stages are in `plan/commit_times.md`.
 
 ## Not included, and why
 
@@ -103,7 +106,7 @@ Only comments and strings were edited, to remove machine names, absolute paths, 
 
 ## Version 1.1
 
-Version 1.1 adds the contrast of the claim on the anomaly-rule loss (Appendix I, with Tables I1 and I2) and a clearer account of the two blocking quantities in Section 6.1. The table of relocation loss by the number of rules named moved to Appendix J (Table J1), and one sentence each was added to Section 10, Section 11 and the Japanese summary.
+Version 1.1 adds two things: (1) the claim's contrast measured on the blocking quantities, the anomaly-rule loss and the interruption loss (Section 6.1, Appendix I); (2) a re-measurement at paranoia levels 1 and 2 (Section 6.6, Appendix K), in which the claim held at both levels. Some tables moved to appendices (Appendices J and L).
 
 ## Citation
 

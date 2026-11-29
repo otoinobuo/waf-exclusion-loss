@@ -4,28 +4,31 @@ Origin paths are relative to the working repository unless stated. "Lines change
 
 | File | Origin | Source commit | Lines changed | sha256 |
 |---|---|---|---|---|
-| `report/report_en.md` | report/report_en.md | 65d0a28 | 75 (HTML comments removed; "(draft)" removed from the title line) | `302e770bace08825cb5fe4624bece5193ad406112cc646fb3e9362c0bfc5751a` |
-| `report/report_en.pdf` | built from release/report/report_en.md (pandoc 3.14, XeLaTeX) | 65d0a28 | n/a (derived) | `e2496284a773fa8c0d57917c993e893eb28b78596e8e643de3d077b20a9e847d` |
-| `report/summary_ja.md` | report/summary_ja.md | 65d0a28 | 1 ("draft" removed from the header line) | `d042bd5a620717e6700f15953ade6a86791d8e4848cf92308c592cb43dd709dc` |
-| `tables/figure_1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `04735e718224e5b2caf7a12f229ca2d52722dcec890ca3c20e80879c814b52ef` |
-| `tables/figure_2.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `0d4e2aff14a4fa96498e3850238e814ffb8888333b742c31838206398d2e17d0` |
-| `tables/figure_3.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `7d89f9c6ebb718af3d04fe5a8363ba1c58ed1c86bd855a979057870aab579999` |
-| `tables/table_1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `59bea30e31831814c067ad23da95d106c557eeec8a6e8025590e1a2ac20b79c7` |
-| `tables/table_2.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `aa6a7b2016e986449f8d77bc3939514d5afb10b5101df335d369fc1b05b09b21` |
-| `tables/table_3.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `04c87e87c0b56b65d39d555d89e4fe7cd002495319f2a8c0dddf83af827cba7d` |
-| `tables/table_a1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `ae16a4ef2607a7d7c756645d7d0608b4975abe4dec0c69593fccb0780f2cc90a` |
-| `tables/table_b1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `2f5d381aba5faa3518fd7f0d806b193fd4fd91b7a531602be252bc8f99eb9342` |
-| `tables/table_d1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `27b068041b41e24e18d05422e77a191d352a26f6fc8e65390259d594266fc74a` |
-| `tables/table_f1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `a22f56dbb68bcb668631e95086f121e0cb017bec4cf804e1fa3648e199208fd4` |
-| `tables/table_g1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `273c4f54d60207361e988c731ec314778dc3c6948604596364d438b83655ac40` |
-| `tables/table_g2.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `19595dd11513abe5f6c027df2d1c359d9620cec2c84b003a0fe05abd30824f15` |
-| `tables/table_h1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `bf78cd71b758ccf5fcf170db6cdda71a3c8ed85f7b1757d63d0fb9377a1adda4` |
-| `tables/table_i1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `fe36178c8adc017a5746dafa1e72d27aedb9aa0331337383503a33acd532dc95` |
-| `tables/table_i2.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `d364f3430c58430c711e5774857a6c2520d2b04b3553d31a3dc1f17534848c80` |
-| `tables/table_j1.csv` | Markdown table in report/report_en.md | 65d0a28 | n/a (derived) | `9b6c80175361790edf3e828ed1dbf650a18bc76bd1507be6ddd8f0bea33862aa` |
-| `plan/analysis_plan.md` | docs/plan.md | 9d9dedd (file unchanged since) | 10 lines carry redactions (13 replacements; see plan/REDACTIONS.md) | `986ca3b561b17d116c5d55a5d98d847b28452f1ba5ce0214455f4164224250f0` |
-| `plan/commit_times.md` | written for the release (from git log and file times) | n/a | n/a | `f1fa4ed1c19c63d3b73075ef44cb2e72d0f3548152dd02d5ad36543cd2409aa5` |
-| `plan/REDACTIONS.md` | written for the release | n/a | n/a | `e7faa51d6c222114585f727aaa7da11d70f4908178266654f0b963598467ca6d` |
+| `report/report_en.md` | report/report_en.md | d125c79 | 92 (HTML comments removed; "(draft)" removed from the title line) | `bb5488ecb72836c0d2569939aed644700f95b36fcaf5080c5fb64c448f6a84d9` |
+| `report/report_en.pdf` | built from release/report/report_en.md (pandoc 3.14, XeLaTeX) | d125c79 | n/a (derived) | `29387ee592b0e6e20905d852fe0f1d3e9297c5bbc3b428605d06f13e63ef1b32` |
+| `report/summary_ja.md` | report/summary_ja.md | d125c79 | 1 ("draft" removed from the header line) | `c6bf80c64c88fdb105c8865ee8fe6fb4e10e5912ecc0c47c4c391fd519ec762f` |
+| `tables/figure_1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `04735e718224e5b2caf7a12f229ca2d52722dcec890ca3c20e80879c814b52ef` |
+| `tables/figure_2.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `0d4e2aff14a4fa96498e3850238e814ffb8888333b742c31838206398d2e17d0` |
+| `tables/figure_3.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `7d89f9c6ebb718af3d04fe5a8363ba1c58ed1c86bd855a979057870aab579999` |
+| `tables/table_1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `59bea30e31831814c067ad23da95d106c557eeec8a6e8025590e1a2ac20b79c7` |
+| `tables/table_2.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `aa6a7b2016e986449f8d77bc3939514d5afb10b5101df335d369fc1b05b09b21` |
+| `tables/table_3.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `04c87e87c0b56b65d39d555d89e4fe7cd002495319f2a8c0dddf83af827cba7d` |
+| `tables/table_4.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `660c48fea096a2018159d4dbcf0b6b91b413cdd5d836072e3075b0555c71b73c` |
+| `tables/table_a1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `ae16a4ef2607a7d7c756645d7d0608b4975abe4dec0c69593fccb0780f2cc90a` |
+| `tables/table_b1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `2f5d381aba5faa3518fd7f0d806b193fd4fd91b7a531602be252bc8f99eb9342` |
+| `tables/table_d1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `27b068041b41e24e18d05422e77a191d352a26f6fc8e65390259d594266fc74a` |
+| `tables/table_f1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `a22f56dbb68bcb668631e95086f121e0cb017bec4cf804e1fa3648e199208fd4` |
+| `tables/table_g1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `273c4f54d60207361e988c731ec314778dc3c6948604596364d438b83655ac40` |
+| `tables/table_g2.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `19595dd11513abe5f6c027df2d1c359d9620cec2c84b003a0fe05abd30824f15` |
+| `tables/table_h1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `bf78cd71b758ccf5fcf170db6cdda71a3c8ed85f7b1757d63d0fb9377a1adda4` |
+| `tables/table_i1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `fe36178c8adc017a5746dafa1e72d27aedb9aa0331337383503a33acd532dc95` |
+| `tables/table_i2.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `d364f3430c58430c711e5774857a6c2520d2b04b3553d31a3dc1f17534848c80` |
+| `tables/table_j1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `9b6c80175361790edf3e828ed1dbf650a18bc76bd1507be6ddd8f0bea33862aa` |
+| `tables/table_k1.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `35fabd3f39b668815ca544869fe8075ca335db6fd204f2fd05b32d425a421b72` |
+| `tables/table_k2.csv` | Markdown table in report/report_en.md | d125c79 | n/a (derived) | `4ec7832335d4fa22db1ac25223c3b3acb0fa828efc613dd5192277a9da4eeab7` |
+| `plan/analysis_plan.md` | docs/plan.md | 6d80e53 (file unchanged since) | 26 lines carry redactions (64 replacements; see plan/REDACTIONS.md) | `40ab1a8164bdc8b7f7afaf91aee9356664fc83ec16d2013f6fc03ed1d11bd611` |
+| `plan/commit_times.md` | written for the release (from git log and file times) | n/a | n/a | `26185c52ff8486fe94906b2f63128fc80214f1b2c3e20acaab4d0bbe254b02ce` |
+| `plan/REDACTIONS.md` | written for the release | n/a | n/a | `18d74ac924b7d47bf325b9510fd85df81c4f5a69edcdc8821fc48c46b10e4bb5` |
 | `LICENSE` | written for the release | n/a | n/a | `09912386ca12918f118ccfd67521fe21def331727aa9c77f7985d42d3221485d` |
 | `LICENSE-docs` | written for the release | n/a | n/a | `34d45c200e4da61fb79a10c305a44b935e5538600cb4650f2827f06fd948fbd6` |
 | `code/config/base_pl4.conf` | data/engine/base_pl4.conf (not tracked: data/ is ignored by git) | untracked, file dated 2026-10-03 | 0 | `100fe095e353364a15e0ca36849e1e20f44f0642b94c16ce684b3862a1bf28db` |
@@ -66,6 +69,13 @@ Origin paths are relative to the working repository unless stated. "Lines change
 | `code/scripts/r5_build_drivers.sh` | scripts/r5_build_drivers.sh | 11e96bc | 7 | `1fd0078e249b0c8a5cb6e5b3225ec4670f166180245e562a83ad6395d19559e1` |
 | `code/scripts/r5_rerun.py` | scripts/r5_rerun.py | 11e96bc | 6 | `79a4f141d5d1178413fe44f274f4b6043eb6abf91d310b751d87c226a48ce1f8` |
 | `code/scripts/r5_summary.py` | scripts/r5_summary.py | 4f5b743 | 49 | `946eb0099cb338c98fc444079af0fd32f0fbce870b6ab1207c65162c6bf6a469` |
+| `code/scripts/r6_build_drivers.sh` | scripts/r6_build_drivers.sh | 7b71cdc | 4 | `0d8f86c4298de6b21219c34df39fb4a7126639df8e77939985a628c4af6b41b4` |
+| `code/scripts/r6_calcheck.py` | scripts/r6_calcheck.py | 7b71cdc | 9 | `ab4e9e8f7abd7a113648f684a248b4c8388cffbc11610f1f5910a5f45cd81943` |
+| `code/scripts/r6_lists.py` | scripts/r6_lists.py | 7b71cdc | 1 | `bf757bdb1a926c9d57aef74f8f842848b4670e7129cc3eacfc070bd4f417d55b` |
+| `code/scripts/r6_main.sh` | scripts/r6_main.sh | 7b71cdc | 1 | `6e146ee804e1021d8adf9a635054834e3ce06366e062eadf95d8d24f3b903ef1` |
+| `code/scripts/r6_report.py` | scripts/r6_report.py | d2ebb64 | 3 | `7239fe9a468612702473278f32efaa6c7b14e9bb5251d5b9caa1c831064809e9` |
+| `code/scripts/r6_run.py` | scripts/r6_run.py | 7b71cdc | 4 | `7f3351478c338dadab21556b660bc3c6d0f733b50e54c34722af202f3340cc40` |
+| `code/scripts/r6_stage01.sh` | scripts/r6_stage01.sh | 7b71cdc | 1 | `55527469af24ead69b581521297d50d910424e6bf7f815f8f34bced0100748c8` |
 
 `README.md` and `MANIFEST.md` were written for the release and have no source commit.
 
@@ -75,5 +85,6 @@ Notes.
 - `code/scripts/r2_tests.py`: one line (the import of the data directory) replaced by a definition of it.
 - `code/scripts/r3_build_drivers.sh`, `r3_base.sh`, `r3_all.sh`: absolute paths replaced by paths relative to the script (build tools from `TOOLS`, default `$HOME/tools`).
 - `code/scripts/r5_rerun.py`: the option that enabled a diagnostic driver was removed. `code/scripts/r5_summary.py`: the part that read the minimal reproductions and the trace tabulations (about 45 lines) was removed. `code/scripts/r5_build_drivers.sh`: the build kind for the diagnostic driver was removed; the working-copy path and cache location are now script-relative or set by `CACHE`.
-- `code/scripts/r3_run.py`, `code/scripts/ir.py`: four slice expressions that drop the last character or element were written in an equivalent form (explicit length minus one).
+- `code/scripts/r3_run.py`, `code/scripts/r6_run.py`, `code/scripts/ir.py`: five slice expressions that drop the last character or element were written in an equivalent form (explicit length minus one).
+- `code/scripts/r6_*`: machine names, the home-directory path of the build tools (now `TOOLS`, default `$HOME/tools`) and references to internal records and roles were removed from comments and strings; the measurement itself is unchanged.
 - The word for a Coraza run-time failure was changed in comments and strings only; the marker `CRASH` written by the driver is unchanged.

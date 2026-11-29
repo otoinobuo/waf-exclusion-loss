@@ -1,0 +1,12 @@
+"Quantity, variant, set",Level 1,Level 2,Level 4
+"Loss, upper bound",93.7% vs 4.5% (89.2),91.6% vs 4.9% (86.6),91.6% vs 4.5% (87.1)
+"Loss, as written",34.7% vs 0.6% (34.1),32.6% vs 0.6% (32.0),32.6% vs 0.6% (32.0)
+"Loss, upper bound, full configurations",97.0% vs 4.0% (92.9),95.5% vs 4.5% (91.0),95.5% vs 4.0% (91.4)
+"Loss, upper bound, P1",93.2% vs 4.9% (88.3),91.4% vs 5.4% (86.1),91.4% vs 4.6% (86.8)
+"Loss, upper bound, full configurations, P1",95.7% vs 4.6% (91.1),94.0% vs 5.0% (89.0),94.0% vs 4.3% (89.7)
+"Loss, as written, P1",32.0% vs 0.8% (31.2),30.2% vs 0.8% (29.4),30.2% vs 0.8% (29.4)
+"Loss, seven families weighted equally, upper bound",93.2% vs 8.5% (84.7),94.2% vs 10.2% (84.0),94.2% vs 10.7% (83.5)
+"Same, as written",33.2% vs 1.9% (31.2),33.2% vs 1.1% (32.0),33.2% vs 1.1% (32.0)
+"loss_949, upper bound",92.6% vs 17.9% (74.8),89.5% vs 12.0% (77.5),86.3% vs 10.4% (75.9)
+"loss_949, as written",34.7% vs 6.5% (28.2),28.4% vs 6.2% (22.2),28.9% vs 6.2% (22.7)
+"loss_int, full configurations",97.0% vs 19.3% (77.7),95.8% vs 18.5% (77.3),91.7% vs 16.7% (75.0)

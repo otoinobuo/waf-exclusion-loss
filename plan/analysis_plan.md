@@ -133,3 +133,89 @@ results/r2_types.md (型・出現率・区間・ファミリ別・解析不能)�
 
 ## 出力
 results/r3_loss.md、results/r3_linter_l3.md、results/r3_coraza.md、results/r3_fp_tradeoff.md。リポジトリ名・URL・ファイル内容は data/ のみ。到達点は [redacted: internal status label] (成功基準 = 型ごとの真の損失とチェック器の精度が、条件を振っても言える形で出る)。
+
+
+# R6 ([redacted: task ID]): PL1・PL2 での測り直し (測る前に固定: 2026-11-30)
+到達点 = PL1 と PL2 のそれぞれで、v1 の主張が成り立つか（§6 の判定）が、この節の commit より後に流した測定だけで出る。v1（Zenodo 10.5281/zenodo.24654476）は PL4 だけで測った。批判「実運用（PL1〜2 など）との距離が大きい」への答え（[redacted: internal decision record]）。v1 の数字と文は変えない。結果をどの版に入れて公開するかは、結果を見て本人に伺う。
+
+## 0. 目的と問い
+- Q1: PL1・PL2 でも、中央値のファイルはほとんど検知を失わないか（v1: 上限 t で 0.2%、書かれたとおり w で 0%）。
+- Q2: 広い削除かエンジンの切替を持つファイル（群 G。v1 の 817 件中 190 件）とそれ以外の差は、PL1・PL2 でも成り立つか（v1: 5% 以上を失う割合が t で 91.6% 対 4.5%、w で 32.6% 対 0.6%）。
+- Q3: 同じファイルで、PL を下げると損失はどう動くか（PL4 との対）。
+- Q4（補助）: 遮断の量（loss_949・loss_int）でも Q2 の差は同じか（v1.1 の比較の PL1・PL2 版。[redacted: internal decision record]）。
+- 測るのは ModSecurity だけ。Coraza は測らない（v1 の主張は ModSecurity の値。Coraza v3.0.4 の失敗は R5 で既知の修正済みの不具合と分かり、現行版での比較は別のラウンドの扱い。[redacted: internal decision record]）。
+
+## 1. 基準（PL ごと。p = 1, 2, 4）
+- 検査器は libmodsecurity 3.0.17 と CRS 4.18.0（data/engine/rules。v1 と同じ取得物）。入力は v1 と同じ回帰テストの表（data/r2/tests.tsv・tests_meta.jsonl。3,967 要求、正例 P = 3,269）。
+- 構成: data/engine/base_pl{p}.conf = base_pl4.conf の id:900000 の行の setvar だけを tx.blocking_paranoia_level=p・tx.detection_paranoia_level=p に替えたもの。検知と遮断の PL は同じにする。ほかの行（SecRuleEngine DetectionOnly、本文の検査 On、読み込む規則の並び。閾値は CRS 既定）は変えない。介入を見る構成 base_on_pl{p}.conf は、SecRuleEngine の行だけを On に替えたもの（r3_base.sh と同じ置き換え）。
+- D_p = P のうち、検知の基準（DetectionOnly）で期待規則がすべて発火する試験（v1 の D と同じ決まり）。as-is の段は modsecr の出力（R2 の形）、全文構成の段は modsecr_i -v の出力（R3 の形）で決め、両方が同じ集合になることを確かめる。
+- DB949_p = P のうち、検知の基準で 949110 が発火する試験（as-is の loss_949 の分母。v1 の DB 3,249 と同じ決まり）。
+- DBint_p = D_p のうち、介入の基準（SecRuleEngine On）で介入が起きる試験（全文構成の loss_int の分母。r3_run.py の engine_base と同じ決まり）。
+- 記述として出す（判定には使わない）: |D_p|・|DB949_p|・|DBint_p|、D_p の系統（試験の規則 ID の上位 3 桁）の構成、D_p にあって D_4 にない試験の数。
+
+## 2. 集合
+- v1 のファイルの同一性（repo・path・sha）で固定する。計画どおりの集合 = loss.jsonl で status が asis か after_drop で、t・w の両方を測れたファイル（P0 で 817、P1 で 872）。全文構成の集合 = r3/all.modsec.jsonl で status が asis か after_drop で、t を測れたファイル（P0 で 960、P1 で 931）。型は v1 の ir.jsonl をそのまま使う（作り直さない）。
+- 測るのは、as-is がこの 2 つの P の和の 925 件、全文構成が 1,070 件（v1 は ir.jsonl の 1,533 行すべて）。v1 で読めなかったファイルと除外レコードのないファイルは集合の外なので測らない。読み込みは PL に依らない（PL は実行時の TX 変数で、読み込む規則と除外の文は同じ）。
+- 読めないファイルの扱いは v1 と同じ。as-is は r2_loss.py の settle、全文構成は r3_run.py の settle を使う（読み込みエラーの文を除いて読み直す。上限は v1 のコードと同じ 60 回）。
+- PL p で status が v1 と変わったファイル（読めない・実行の失敗）は、数と区分を出して、その PL の集合から外す。PL どうしの対の分析は、比べる両方の PL で測れたファイルだけで行う。
+
+## 3. 量（PL ごと）
+- as-is（R2 の形、modsecr）: loss(t)・loss(w)（分母 D_p）、loss_949(t)・loss_949(w)（分母 DB949_p）。t は条件つきの ctl を条件なしで当てた上限、w は原文のまま（v1 と同じ）。
+- 全文構成（R3 の all の形、modsecr_i）: loss(t)（分母 D_p）、loss_int（分母 DBint_p）。
+- 出力の各行に、v1 の欄（status・dropped・lost・loss・loss_block・fam）に加えて、失った試験の idx の並び、PL、ビルドの sha256（ライブラリとドライバ）、git の SHA、開始と終了の時刻（ISO 8601、JST）を入れる。
+
+## 4. 載せ替え（対象除外の段）は外す
+- 理由 1: 主張の数（as-is の t・w と全文構成）に使っていない。R6 の問いには要らない。
+- 理由 2: ペイロードの表（r3_pool）と場所ごとの基準 D'(L) は PL4 の D から作ってある。PL を下げると期待規則が発火しない場所が増え、被覆不足（|D'(L)| < 20）の数が PL で変わる。PL の差と被覆の差が混ざるので、表を PL ごとに作り直す決まりを先に決める必要がある。
+- 理由 3: 時間。1 ファイルで最大 100 場所 × 最大 600 ペイロードの要求を検知と介入の 2 回流す。R3 の tgt（ModSecurity、3 並列）は 10-04 07:17 に始まり、10:40 の commit（4bbca2e）の記録で 388 件中 88 件だった。PL ごとに locbase の測り直しも要る。
+- 入れるときは、表の作り方と判定を決めた小節をこの節に足して commit してから測る。
+
+## 5. 測る前に固定する分析
+共通: 集計は v1 と同じく numpy。区間はリポジトリ単位のクラスタ bootstrap（B=2000、シード 17、95% パーセンタイル）。分位点は numpy の percentile の既定。損失の割合と 1%・5%・20% の線は、その PL の分母（D_p など）に対するもの。型と群は IR から決まり、PL に依らない（v1 と同じ定義）。
+- 群 G = R_WIDE・R_TAG_WIDE・R_TAG_HUGE・ENGINE:off・ENGINE:bodyoff のどれかを持つファイル（r4_dist §3.1 と同じ。DetectionOnly は入れない）。「それ以外」= G でないファイル。
+- R_ID だけ = 主要型（R_ID・R_WIDE・R_TAG_NARROW・R_TAG_WIDE・R_BLOCKEVAL・T_COLL・T_KEYRE・T_KEY・ENGINE）のうち R_ID だけを持つファイル（results/r2_loss.md と同じ）。広い削除 = R_WIDE・R_TAG_WIDE・R_TAG_HUGE のどれかを持つファイル。
+- A1 分布: PL・集合（計画どおり・全文構成）・P（P0・P1）・量ごとに、分位点（0・中央値・75・90・最大）と、=0・≥1%・≥5%・≥20% の割合。中央値と ≥5% に区間。区間表（0、(0,1%)、[1,5%)、[5,20%)、[20,50%)、[50,80%)、[80,100%]）も出す。
+- A2 主張の比較: G の ≥5% の割合 a、それ以外の ≥5% の割合 b、差 a − b（区間は、同じ bootstrap の標本で a と b を求めた差のパーセンタイル）。量は as-is の t・w、loss_949 の t・w、全文構成の t・loss_int。≥5% のファイルのうち G の割合は記述だけ出す（[redacted: internal decision record] で "concentrated" をやめたため）。
+- A3 型の行: R_ID だけのファイルの ≥5%（t・w。件数/分母）。広い削除を持つファイルの ≥5%。広い削除を持ち ENGINE・R_BLOCKEVAL を持たないファイルの ≥5%（v1 では事後の数。R6 では先に固定する）。
+- A4 PL4 との対: 両方の PL で測れたファイルで Δ = loss_p − loss_4（ポイント）。Δ の分位点（10・25・50・75・90）、Δ < 0・= 0・> 0 の数（|Δ| ≤ 1e-9 を 0）、5% の線の移り（PL4 で ≥5% から PL p で <5%、その逆）、loss_p と loss_4 の Spearman。a・b の PL4 からの差（同じ bootstrap の標本で両方の PL を求めた区間）。PL4 の値は §8 段 4 の測り直しを使う。段 4 を流さなかったときは v1 の値を使う（段 1 の較正で一致を確かめた場合に限る）。
+- A5 遮断の量の補助行（v1.1 と同じ形）: loss_949 で R_BLOCKEVAL を持つファイルを除いた a・b、loss_int で ENGINE:detectiononly を持つファイルを除いた a・b（どちらも、定義どおりに遮断を失う書き方を除く）。
+- A6 定義どおりの確認（発見としては書かない）: 静的な Off の損失 100%。静的な DetectionOnly の検知損失の中央値 0% と loss_int の中央値 100%。要求本文の検査を切るファイルの損失と、D_p のうち期待規則がすべて phase 1 の試験の割合との比較（v1 の 88.3% の説明と同じ形）。
+- A7 同じ試験での比較（補助）: D_p ∩ D_4 の試験だけで、各ファイルの PL p と PL4 の損失を求め（どちらも R6 の測定。§3 の idx の並びから）、A4 と同じ要約を出す。PL を下げたときの動きのうち、試験の顔ぶれが変わった分と、同じ試験での違いを分ける。段 4 がなければ出さない。
+- A8 ファイルから計算した損失（補助）: ENGINE を持たないファイルで、消した規則の和集合の割合（D_p で求める）と loss(t) の Spearman（r4_dist §4.1 と同じ定義）。
+
+## 6. 判定の線（測る前に固定）
+- 主の判定は、計画どおりの集合・P0・as-is の t。PL1 と PL2 を別々に判定する。w も同じ線で判定して t と並べる（v1 と同じく、w は上限 t に添える値として書く）。
+- 向き: a − b の 95% 区間の下限が 0 より大きい。
+- 大きさ: a − b が、同じ集合・同じ量・同じ P の PL4 での a − b（出どころは A4 と同じ）の半分以上（v1 の値では、t は 87.1 ポイントなので 43.6 以上、w は 32.0 ポイントなので 16.0 以上）。
+- 判定: 向きと大きさの両方 → 「PL p でも主張の向きは成り立つ」。向きだけ → 「向きは同じだが差は小さくなる」。向きが立たない → 「PL p では主張の向きが崩れる」。
+- 主張の 1 文目: 中央値の loss(t) と loss(w) がどちらも 1% 以下なら、「中央値のファイルはほとんど失わない」が PL p でも言える。
+- 型の線（[redacted: internal decision record] と同じ線）: R_ID だけのファイルの ≥5%（t）が 5% を超えたら、PL p では R_ID の文を弱める。広い削除を持つファイルの ≥5%（t）が 50% を下回ったら、PL p では広い削除の文を弱める。
+- 感度: 全文構成の集合の t、P1、系統をそろえた損失、loss_949・loss_int に同じ線（向きと大きさ。PL4 の値は同じ行のもの）を当て、主の判定と並べた表にする。主の判定と違う行があれば「感度で揺れる」と書き、どの行かを書く。感度の行は主の判定を変えない。
+- 系統をそろえた損失: v1 の 7 系統（D ≥ 50 の 920・932・933・934・941・942・944）の loss_f の単純平均 loss_eq7（results/r4_measure2.md §1 と同じ定義。分母はその PL の D_p の系統の件数）。PL p で D_p が 20 件未満になる系統はその PL で外し、注記する。PL p で D_p ≥ 50 の系統の顔ぶれが 7 系統と違えば、その系統での平均も並べる。≥5% と a・b は loss_eq7 で求める。
+
+## 7. 事後の扱い
+- この節にない表・行・線は、出力と本文で「事後（日付）」と印を付ける。印は 2 つ: 「R6 計画で固定」（この節。本文に commit の時刻を書く）と「事後」。
+- 判定の線は結果を見て変えない。変えるときは「計画の変更（日付・理由）」の小節をこの節に足して commit し、変える前の線の結果も並べる。
+- 報告のスクリプト（scripts/r6_report.py）はこの節の分析だけを実装し、段 2 の出力を取り込む前に commit する（段 1 の PL4 の出力で試してよい）。計画にない表には、スクリプトが「事後」と印を付ける。
+
+## 8. 環境・手順・時間
+- 実行場所は [redacted: machine name]（[redacted: machine description]）。[redacted: internal rule reference]。[redacted: machine name] は使わない（[redacted: personal or business software and internal note]）。[redacted: machine name] は集計と 15 分未満の試走だけ（`EXP_HOST=[redacted: machine name]:<理由> nice -n 15`）。[redacted: machine name] の Colima＋Docker は使わない（[redacted: machine name] の CPU を使う点は同じで、[redacted: machine name] に比べて利点がない）。
+- libmodsecurity: [redacted: machine name] にある [redacted: absolute path] を読むだけで使い、組み直さない。11-19 に [redacted: related study name] の [redacted: related study script] で組んだもの。取得物は v3.0.17 のリリースの tarball（sha256 f283b33d…671a50 を照合済み）、ヘッダの版は 3.0.17、libmodsecurity.so.3.0.17 の sha256 の先頭は 2f61e477d9a50155。依存は PCRE 8.39（jammy の .deb、JIT あり）・YAJL 2.1.0・libxml2 2.9.13 で、curl・Lua・MaxMind・LMDB・ssdeep はなし。v1 の全文構成（[redacted: machine name] の WSL、aarch64）と同じ組み方。configure の表示は "v3.0.16-70-g19257539" だが、取得物とヘッダは 3.0.17。組み直しが要るときは同じスクリプトで組む（sudo と apt は使わない）。
+- ビルドの違い: v1 の as-is（R2）は [redacted: machine name] の brew の modsecurity 3.0.17（PCRE2・Lua 5.5・MaxMind・curl）で測った。R6 の as-is は PCRE が違うビルドになるので、段 1 で v1 と照らす。
+- ドライバ: release/code/drivers/modsecr/main.cc と drivers/modsecr_i/main.cc を、[redacted: machine name] の g++ 15.2（-std=c++17 -O2）で ms3 に対してビルドする（リンクの指定は [redacted: related study name] の [redacted: related study script] の build と同じ）。出力は data/engine/linux/{modsecr,modsecr_i}。sha256 と ldd を results/r6_env.md に書く。ビルドは、この計画の commit と[redacted: internal role]の確認の後。
+- 実行のコード（この計画の commit の後に書いて commit する）: r2_loss.py と r3_run.py の測り方は変えず、PL・出力先・バイナリの場所・測るファイルの一覧を引数で選べる形にする（PL4 なら v1 と同じ動き）。§3 の欄を足す。一時ファイルの名前に PL を入れる。r3_run.py は読み込み時に pool.jsonl を開くので、送るか、all の段では開かないようにする。
+- 段（この順）:
+  - 段 0: ドライバのビルドと、PL1・PL2・PL4 の基準（検知・介入）。
+  - 段 1: 較正（PL4）。(a) R6 の PL4 の基準を v1 の基準と照らす（as-is は data/r2/base_pl4.tsv、全文構成は data/r3/base_det.modsec.tsv・base.modsec.tsv）。D（2,261）・DB949（3,249）・DBint の顔ぶれが一致すること。発火集合が違う試験の数も出す。(b) 計画どおりの集合（P0）から 60 件を選ぶ（G から 20、それ以外で 0 < loss(t) < 5% から 20、それ以外の残りから 20。各層で sha1(repo + "/" + path + "r6cal") の小さい順）。v1 で R2 の t と R3 の t が違った 6 件（r4_dist §7.5）も足す（as-is の値が v1 の R2 と R3 のどちらと同じかで、違いがビルドから来るか手順から来るかが分かる）。この 66 件（重なれば減る）の PL4 の as-is と全文構成を測り、v1 の行と照らす（status・dropped_n・lost・loss・loss_block。全文構成は lost_block・n_D・n_DB も）。照合は [redacted: machine name] で行う。すべて一致すれば段 2 へ。as-is だけが違うときは止めて[redacted: internal role]に戻す（[redacted: machine name] に PCRE2 のビルドを足すか、as-is だけ [redacted: machine name] の brew で流すかを決めてもらう）。全文構成が違うときも止める。
+  - 段 2: PL1（as-is → 全文構成）。段 3: PL2。段 4: PL4 の測り直し（A4・A7 の相手。v1 と値が違うファイルの数も出す）。
+- 並列と nice: 8 並列（exp_run の [redacted: machine name] の既定）。nice 15（exp_run の既定。スクリプトの中も nice -n 15）。段を始めるときに load1 が 8 を超えていたら 4 並列にする。11-30 03:05 の [redacted: machine name] は load 0.05・MemAvailable 42GB で、[redacted: other jobs on the host]。R6 のプロセスは oom_score_adj を 800 にし（子に継がれる）、メモリが足りなくなったら R6 が先に止まるようにする。MemAvailable が 8GB を切ったら次のファイルを始めずに待ち、3GB を切ったら止める。他のジョブには触らない。
+- 時間の見積もり: v1 の記録では、R2 の as-is（[redacted: machine name] の [redacted: machine description]、3 並列、1,533 行）は最初の出力（10-03 16:42）から loss.jsonl の最後の書き込み（17:31）まで約 50 分、約 2.5 ワーカー時。R3 の全文構成（[redacted: machine name]、3 並列。Coraza の 3 並列と同時）は出力とログに時刻がなく、tgt（ModSecurity、367 件）と合わせて 10-04 07:17〜16:32 の 9 時間 15 分以内としか言えない。1 ファイルの仕事は、as-is が 3,967 要求の実行 1〜2 回、全文構成が D と DBint の実行 1 回ずつで、ほぼ同じと見る。R6 は 1 つの PL で as-is 925 件と全文構成 1,070 件、多めに見て合わせて 4〜5 ワーカー時（1 ワーカーの速さは [redacted: machine name] と同じと置き、速くなる分は数えない）。8 並列で約 35 分、並列の割り引き 1.5 倍で 1 つの PL が 1 時間弱。段 2〜4 で 2.5〜3 時間、段 0・1 を足して 3〜3.5 時間。4 並列なら 6〜7 時間。PL1・PL2 は動く規則が少ないので短くなりうる（数えない）。段 1 の実測で見積もりを直し、[redacted: internal note file] に書く。
+- 止め方: data/r6/STOP を置くと、走っているファイルを終えてから止まる。再開は STOP を消して同じコマンド（済みの行は飛ばす。最後の行が途中で切れていたら捨てて測り直す）。急ぐときは `exp_run.py kill --host [redacted: machine name] --tag <タグ>`（そのタグのプロセスグループだけ）。タグは [redacted: related study name] の [redacted: related study tag] などと重ならないよう [redacted: run tag] にする。実行の失敗（run_fail・timeout・exception）が 1 つの PL で 10 件を超えたら止めて[redacted: internal role]に戻す（v1 の as-is では P0 で 1 件）。
+- コードとデータの送り方: コードは commit したものだけを git archive で [redacted: machine name] の [redacted: absolute path] に送り、SHA を .exp_sha に書く（exp_run.py sync は HEAD が [redacted: machine name] の bare と同じかを確かめるので、[redacted: machine name] に触れないならこの手順。sync を使うなら先に [redacted: machine name] へ push する）。data は exp_run.py put で送る（ir.jsonl・r2/tests.tsv・r2/tests_meta.jsonl・engine/rules・engine/base_pl4.conf と、[redacted: machine name] で v1 の出力から作った測るファイルの一覧）。v1 の出力は送らない。結果は exp_run.py fetch で [redacted: machine name] に取り、集計は [redacted: machine name] で行う。
+
+## 9. 測る前に固定したことの示し方（R3 の反省、[redacted: internal decision record]）
+- この節の commit → 実行のコードと報告のスクリプトの commit → 段 0 の順に進める。各出力の行とログに時刻を入れ、最初の出力の時刻がこの節の commit より後であることを results/r6_env.md の冒頭に書く。
+- この節の commit の後に計画を直すときは、元の文を消さずに「変更（日付・理由）」の小節を足して commit し、それから該当する分析を流す。
+
+## 10. 出力
+data/r6/pl{1,2,4}/（基準の tsv、asis.jsonl、all.jsonl。data/ は git の外）、results/r6_env.md（環境・ビルド・較正・所要時間）、results/r6_pl.md（A1〜A8 と §6 の判定）。リポジトリ名・URL・ファイルの内容は出さない（v1 と同じ）。
