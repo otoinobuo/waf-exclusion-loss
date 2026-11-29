@@ -1,0 +1,7 @@
+Weighting,Variant,Median,≥ 5%,Wide or switch: ≥ 5%,Other: ≥ 5%
+by test,upper bound,0.22%,24.7%,91.6%,4.5%
+"families equal, 7 with ≥ 50 tests",upper bound,0.45%,30.1%,94.2%,10.7%
+"families equal, all 14",upper bound,0.67%,37.3%,94.7%,19.9%
+by test,as written,0.00%,8.1%,32.6%,0.6%
+"families equal, 7",as written,0.00%,8.6%,33.2%,1.1%
+"families equal, 14",as written,0.00%,15.7%,35.8%,9.6%

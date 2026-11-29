@@ -1,0 +1,6 @@
+Selectors that resolve,Files,Loss ≥ 5%,Median loss
+all (100%),390,90 (23.1%),0.31%
+50% to under 100%,167,64 (38.3%),1.28%
+over 0% to under 50%,24,5 (20.8%),0.20%
+none (0%),181,33 (18.2%),0.00%
+no selector records (for example engine switches only),55,10 (18.2%),0.00%

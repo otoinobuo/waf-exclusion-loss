@@ -1,0 +1,15 @@
+query,size_ranges
+SecRuleRemoveById,8
+"""ctl:ruleRemoveById""",7
+SecRuleRemoveByTag,1
+"""ctl:ruleRemoveByTag""",1
+SecRuleRemoveByMsg,1
+"""ctl:ruleRemoveTargetById""",5
+SecRuleUpdateTargetById,4
+"""ctl:ruleRemoveTargetByTag""",1
+SecRuleUpdateTargetByTag,1
+filename:REQUEST-900-EXCLUSION-RULES-BEFORE-CRS,1
+SecRuleUpdateTargetByMsg,1
+filename:RESPONSE-999-EXCLUSION-RULES-AFTER-CRS,1
+"""modsecurity-snippet""",6
+"""nginx.ingress.kubernetes.io/modsecurity-snippet""",1

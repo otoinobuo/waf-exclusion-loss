@@ -1,0 +1,11 @@
+Step,Files,Repositories
+"Hit rows, summed over 14 queries (duplicates included)","14,079","2,380"
+"Merged by (repository, path)","6,418","2,380"
+"Forks, archived or unreachable repositories removed","6,418 (0 removed)","2,380"
+Exclusion directive actually present,"3,571","1,507"
+Documentation files removed,"2,881","1,233"
+Core-rule-set or vendor path removed,"2,249","1,047"
+"Owned by the CRS, ModSecurity or Coraza projects removed","2,143","1,011"
+Identical to an official release removed,"2,121","1,009"
+Duplicates after normalization removed (P0),"1,393",775
+Of P0: at least one exclusion record extracted,"1,002",586

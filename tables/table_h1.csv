@@ -1,0 +1,5 @@
+Files,n,Loss ≥ 5%,"of these, reduction < 0.1 points","Loss < 5%, reduction ≥ 0.1 points"
+All,246,113,68,2
+Key occurs in the pool,196,97,62,0
+Key not in the pool,37,10,6,0
+No key (collection-wide),13,6,0,2

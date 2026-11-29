@@ -1,0 +1,7 @@
+Records,n,"Loss, median","loss_949, median",loss_949 ≥ 50%,"n, full config.","loss_int, median"
+"detection-only, static",55,0.0%,0.0%,5.5%,55,100.0%
+"off, runtime",43,88.3%,100.0%,95.3%,45,100.0%
+"off, static",27,100.0%,100.0%,100.0%,27,100.0%
+"request-body inspection off, runtime",23,88.3%,100.0%,100.0%,25,100.0%
+"detection-only, runtime",10,54.6%,53.2%,50.0%,10,100.0%
+"request-body inspection off, static",4,88.3%,100.0%,100.0%,4,100.0%

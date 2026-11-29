@@ -1,0 +1,9 @@
+rules_named,target_exclusion_kind,n,median_loss,share_at_5pct_or_more
+0-1,collection-wide only,16,0.0%,0.0%
+0-1,literal key only,74,0.0%,0.0%
+2-9,collection-wide only,3,0.0%,0.0%
+2-9,literal key only,31,0.0%,0.0%
+10-99,collection-wide only,4,0.0%,0.0%
+10-99,literal key only,12,5.3%,58.3%
+100 or more,collection-wide only,4,89.2%,75.0%
+100 or more,literal key only,35,99.5%,97.1%
