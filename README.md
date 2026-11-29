@@ -2,7 +2,7 @@
 
 Author: Nobuo Otoi (ba-cybersecurity.com, Tokyo, Japan)
 
-This repository holds the technical report (version 1, November 2026), the data tables behind it, the analysis plan that was fixed before the measurements, and the scripts that produced the numbers.
+This repository (https://github.com/otoinobuo/waf-exclusion-loss) holds the technical report (version 1, November 2026), the data tables behind it, the analysis plan that was fixed before the measurements, and the scripts that produced the numbers.
 
 ## What the report says
 
@@ -103,7 +103,7 @@ Only comments and strings were edited, to remove machine names, absolute paths, 
 
 ## Citation
 
-Nobuo Otoi. Which WAF Exclusions Lose Detection? Measuring Public ModSecurity and CRS Exclusion Files Against the CRS Regression Suite. Technical report, version 1, November 2026. [DOI to be added]
+Otoi, N. (2026). Which WAF Exclusions Lose Detection? Measuring Public ModSecurity and CRS Exclusion Files Against the CRS Regression Suite. Technical report, version 1. Zenodo. https://doi.org/10.5281/zenodo.24654476
 
 ## Licence
 

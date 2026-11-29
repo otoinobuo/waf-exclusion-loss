@@ -4,6 +4,7 @@ Nobuo Otoi
 ba-cybersecurity.com, Tokyo, Japan
 
 Technical report, version 1, November 2026
+DOI: 10.5281/zenodo.24654476
 
 ## Abstract
 
@@ -284,7 +285,7 @@ We publish aggregate values only. Repository names, organisation names and URLs 
 
 ## Data and code availability
 
-The release contains the analysis plan, with a table of the commit times of its sections and a list of the passages withheld from it (Section 5); the measurement and analysis scripts, including the script that converts the regression tests into requests (Appendix A) and the scripts of the post hoc Coraza rerun with the source of its current-release driver (Section 8); the aggregate tables selected for publication; and the static checker. It contains no file-level table. The first relocation runs used scripts committed later. The later changes record a failing file and continue (after which the 21 ModSecurity target-exclusion files then missing were measured again) or concern Coraza (the case of `ctl` names, per-request failures); the release maps each output to its commit, with the grounds on which our records treat the earlier ModSecurity outputs as unchanged. Section 9 depends on the model and data of separate unpublished work and cannot be reproduced from the release alone. DOI and URL: [to be added at release].
+The release contains the analysis plan, with a table of the commit times of its sections and a list of the passages withheld from it (Section 5); the measurement and analysis scripts, including the script that converts the regression tests into requests (Appendix A) and the scripts of the post hoc Coraza rerun with the source of its current-release driver (Section 8); the aggregate tables selected for publication; and the static checker. It contains no file-level table. The first relocation runs used scripts committed later. The later changes record a failing file and continue (after which the 21 ModSecurity target-exclusion files then missing were measured again) or concern Coraza (the case of `ctl` names, per-request failures); the release maps each output to its commit, with the grounds on which our records treat the earlier ModSecurity outputs as unchanged. Section 9 depends on the model and data of separate unpublished work and cannot be reproduced from the release alone. DOI: https://doi.org/10.5281/zenodo.24654476. Code, tables and plan: https://github.com/otoinobuo/waf-exclusion-loss.
 
 ## Appendix A. Collection details
 

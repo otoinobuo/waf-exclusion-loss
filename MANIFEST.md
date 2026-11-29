@@ -4,23 +4,23 @@ Origin paths are relative to the working repository unless stated. "Lines change
 
 | File | Origin | Source commit | Lines changed | sha256 |
 |---|---|---|---|---|
-| `report/report_en.md` | report/report_en.md | 40eafdd | 73 (HTML comments removed; "(draft)" removed from the title line) | `4a936029e5b4e2ca7b075979c0d34d34ddc34ea0af703b4ec229182f606e9c1e` |
-| `report/report_en.pdf` | built from release/report/report_en.md (pandoc 3.14, XeLaTeX) | 40eafdd | n/a (derived) | `4720896962a1513ccda569f1865f3b719ef5e02b0afec16d5354dc976aaf3a76` |
-| `report/summary_ja.md` | report/summary_ja.md | 40eafdd | 1 ("draft" removed from the header line) | `7dd337d2cc0c1b9f3d5a91df6ee02b405ae94728f6a72e3ad7c5e43af0b1ed20` |
-| `tables/figure_1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `04735e718224e5b2caf7a12f229ca2d52722dcec890ca3c20e80879c814b52ef` |
-| `tables/figure_2.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `0d4e2aff14a4fa96498e3850238e814ffb8888333b742c31838206398d2e17d0` |
-| `tables/figure_3.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `7d89f9c6ebb718af3d04fe5a8363ba1c58ed1c86bd855a979057870aab579999` |
-| `tables/figure_4.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `9b6c80175361790edf3e828ed1dbf650a18bc76bd1507be6ddd8f0bea33862aa` |
-| `tables/table_1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `59bea30e31831814c067ad23da95d106c557eeec8a6e8025590e1a2ac20b79c7` |
-| `tables/table_2.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `aa6a7b2016e986449f8d77bc3939514d5afb10b5101df335d369fc1b05b09b21` |
-| `tables/table_3.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `04c87e87c0b56b65d39d555d89e4fe7cd002495319f2a8c0dddf83af827cba7d` |
-| `tables/table_a1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `ae16a4ef2607a7d7c756645d7d0608b4975abe4dec0c69593fccb0780f2cc90a` |
-| `tables/table_b1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `2f5d381aba5faa3518fd7f0d806b193fd4fd91b7a531602be252bc8f99eb9342` |
-| `tables/table_d1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `27b068041b41e24e18d05422e77a191d352a26f6fc8e65390259d594266fc74a` |
-| `tables/table_f1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `a22f56dbb68bcb668631e95086f121e0cb017bec4cf804e1fa3648e199208fd4` |
-| `tables/table_g1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `273c4f54d60207361e988c731ec314778dc3c6948604596364d438b83655ac40` |
-| `tables/table_g2.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `19595dd11513abe5f6c027df2d1c359d9620cec2c84b003a0fe05abd30824f15` |
-| `tables/table_h1.csv` | Markdown table in report/report_en.md | 40eafdd | n/a (derived) | `bf78cd71b758ccf5fcf170db6cdda71a3c8ed85f7b1757d63d0fb9377a1adda4` |
+| `report/report_en.md` | report/report_en.md | 828426c | 73 (HTML comments removed; "(draft)" removed from the title line) | `6d0db0298c1713d62b05070c69cf1d238756d3c04e2eed1a284a00e227fedd2e` |
+| `report/report_en.pdf` | built from release/report/report_en.md (pandoc 3.14, XeLaTeX) | 828426c | n/a (derived) | `0abe1e04548866938bed93b6c8ef8f05f2bec97700df4eb923a00900f7c88400` |
+| `report/summary_ja.md` | report/summary_ja.md | 828426c | 1 ("draft" removed from the header line) | `7dd337d2cc0c1b9f3d5a91df6ee02b405ae94728f6a72e3ad7c5e43af0b1ed20` |
+| `tables/figure_1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `04735e718224e5b2caf7a12f229ca2d52722dcec890ca3c20e80879c814b52ef` |
+| `tables/figure_2.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `0d4e2aff14a4fa96498e3850238e814ffb8888333b742c31838206398d2e17d0` |
+| `tables/figure_3.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `7d89f9c6ebb718af3d04fe5a8363ba1c58ed1c86bd855a979057870aab579999` |
+| `tables/figure_4.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `9b6c80175361790edf3e828ed1dbf650a18bc76bd1507be6ddd8f0bea33862aa` |
+| `tables/table_1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `59bea30e31831814c067ad23da95d106c557eeec8a6e8025590e1a2ac20b79c7` |
+| `tables/table_2.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `aa6a7b2016e986449f8d77bc3939514d5afb10b5101df335d369fc1b05b09b21` |
+| `tables/table_3.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `04c87e87c0b56b65d39d555d89e4fe7cd002495319f2a8c0dddf83af827cba7d` |
+| `tables/table_a1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `ae16a4ef2607a7d7c756645d7d0608b4975abe4dec0c69593fccb0780f2cc90a` |
+| `tables/table_b1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `2f5d381aba5faa3518fd7f0d806b193fd4fd91b7a531602be252bc8f99eb9342` |
+| `tables/table_d1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `27b068041b41e24e18d05422e77a191d352a26f6fc8e65390259d594266fc74a` |
+| `tables/table_f1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `a22f56dbb68bcb668631e95086f121e0cb017bec4cf804e1fa3648e199208fd4` |
+| `tables/table_g1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `273c4f54d60207361e988c731ec314778dc3c6948604596364d438b83655ac40` |
+| `tables/table_g2.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `19595dd11513abe5f6c027df2d1c359d9620cec2c84b003a0fe05abd30824f15` |
+| `tables/table_h1.csv` | Markdown table in report/report_en.md | 828426c | n/a (derived) | `bf78cd71b758ccf5fcf170db6cdda71a3c8ed85f7b1757d63d0fb9377a1adda4` |
 | `plan/analysis_plan.md` | docs/plan.md | 9d9dedd (file unchanged since) | 10 lines carry redactions (13 replacements; see plan/REDACTIONS.md) | `986ca3b561b17d116c5d55a5d98d847b28452f1ba5ce0214455f4164224250f0` |
 | `plan/commit_times.md` | written for the release (from git log and file times) | n/a | n/a | `f1fa4ed1c19c63d3b73075ef44cb2e72d0f3548152dd02d5ad36543cd2409aa5` |
 | `plan/REDACTIONS.md` | written for the release | n/a | n/a | `e7faa51d6c222114585f727aaa7da11d70f4908178266654f0b963598467ca6d` |
