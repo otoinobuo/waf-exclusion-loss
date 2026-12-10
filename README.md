@@ -114,6 +114,8 @@ Otoi, N. (2026). Which WAF Exclusions Lose Detection? Measuring Public ModSecuri
 
 This is version 1.1. The DOI of all versions is https://doi.org/10.5281/zenodo.24654475 ; version 1 has the DOI https://doi.org/10.5281/zenodo.24654476 .
 
+Also on SSRN: https://ssrn.com/abstract=7769859
+
 Summary and citation: https://ba-cybersecurity.com/research/waf-exclusion-loss/
 
 ## Licence
